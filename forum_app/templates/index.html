@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Forum{% endblock %}
+
+{% block body %}
+<!-- NOTIFICATIONS -->
+<div class="notif-container" id="notif-container"></div>
+
+<!-- APP -->
+<div class="app">
+
+  <!-- LEFT SIDEBAR — categories + user info -->
+  <div class="sidebar">
+    <div class="logo">
+      <h1>RED<span style="color:var(--text)">FORUM</span></h1>
+      <span>Powered by Redis only</span>
+    </div>
+
+    <div class="auth-bar" id="auth-bar">
+      <span id="username-display">👤 {{ username }}</span>
+      <a href="/logout" class="btn btn-ghost" style="font-size:11px;padding:4px 10px">Déco.</a>
+    </div>
+
+    <div class="section-title">Catégories</div>
+    <div class="cat-list" id="cat-list">
+      <div class="cat-item" onclick="loadThreads(null)" id="cat-all">📋 Tous les fils</div>
+    </div>
+
+    <div style="padding:8px; margin-top:auto; border-top:1px solid var(--border)">
+      <input type="text" id="new-cat-input" placeholder="+ Nouvelle catégorie..."
+        style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px;font-family:var(--sans);font-size:13px;outline:none"
+        onkeydown="if(event.key==='Enter') createCategory()">
+    </div>
+  </div>
+
+  <!-- CENTER — thread list -->
+  <div class="main">
+    <div class="topbar">
+      <h2 id="main-title">Tous les fils</h2>
+      <div class="sort-btns">
+        <button class="sort-btn active" onclick="setSortMode('popular', this)">🔥 Populaire</button>
+        <button class="sort-btn" onclick="setSortMode('recent', this)">🕐 Récent</button>
+      </div>
+      <button class="btn btn-primary" onclick="toggleNewThread()">+ Nouveau fil</button>
+    </div>
+
+    <div class="new-thread-form hidden" id="new-thread-form">
+      <input type="text" id="thread-title-input" placeholder="Titre du fil de discussion..." />
+      <select id="thread-cat-select">
+        <option value="">-- Choisir une catégorie --</option>
+      </select>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" onclick="createThread()">Créer le fil</button>
+        <button class="btn btn-ghost" onclick="toggleNewThread()">Annuler</button>
+      </div>
+    </div>
+
+    <div class="thread-list" id="thread-list">
+      <div class="empty">
+        <div class="empty-icon">💬</div>
+        <p>Aucun fil de discussion</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — thread detail + online members -->
+  <div class="right-panel" id="right-panel">
+
+    <div id="thread-detail" class="hidden">
+      <div class="thread-header">
+        <h3 id="detail-title"></h3>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <span class="tech-badge badge-stream">STREAM</span>
+          <span class="tech-badge badge-pubsub">PUB/SUB</span>
+          <span class="tech-badge badge-set">SET</span>
+        </div>
+      </div>
+      <div class="messages-area" id="messages-area">
+        <div class="empty"><p>Chargement...</p></div>
+      </div>
+      <div class="msg-input-area">
+        <textarea id="msg-input" placeholder="Votre message... (Ctrl+Entrée pour envoyer)"></textarea>
+        <button class="btn btn-primary" onclick="sendMessage()">Envoyer</button>
+      </div>
+    </div>
+
+    <div class="online-header">
+      <h3><span class="dot"></span> Membres en ligne</h3>
+    </div>
+    <div id="online-list">
+      <div class="empty"><p>Chargement...</p></div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% block page_init %}{% endblock %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

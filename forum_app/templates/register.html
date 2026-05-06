@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <div class="modal">
+    <h2>RedForum</h2>
+    <p>Forum privé propulsé exclusivement par Redis</p>
+
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/register">
+      <input type="text" name="username" placeholder="Nom d'utilisateur" autocomplete="username" required>
+      <input type="password" name="password" placeholder="Mot de passe" autocomplete="new-password" required>
+      <button class="btn btn-primary" style="width:100%" type="submit">Créer le compte</button>
+    </form>
+
+    <p style="margin-top:16px; font-size:13px; color:var(--text-dim); text-align:center">
+      Déjà inscrit ?
+      <a href="/login" style="color:var(--accent); text-decoration:none">Se connecter</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

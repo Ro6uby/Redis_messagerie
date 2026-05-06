@@ -1,0 +1,9 @@
+{% extends "index.html" %}
+{% block title %}{{ thread.title if thread else 'Fil' }}{% endblock %}
+
+{% block page_init %}
+<script>
+  window.INITIAL_THREAD_ID    = "{{ thread.id }}";
+  window.INITIAL_THREAD_TITLE = {{ thread.title | tojson }};
+</script>
+{% endblock %}

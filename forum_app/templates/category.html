@@ -1,0 +1,6 @@
+{% extends "index.html" %}
+{% block title %}{{ cat.name if cat else 'Catégorie' }}{% endblock %}
+
+{% block page_init %}
+<script>window.INITIAL_CAT = "{{ cat_id }}";</script>
+{% endblock %}
